@@ -539,7 +539,9 @@ const ROUTES=[['inicio','Início','home'],['treinos','Treinos','dumb'],['evoluca
 let route='inicio',misTab='hoje',fCat='all',fWho='all',evoWho=null,evoMetric='n',evoAttr='ataque',draft=null,ros=[];
 const getRoute=()=>{const h=location.hash.slice(1);return[...ROUTES.map(r=>r[0]),'campeonato'].includes(h)?h:'inicio'};
 addEventListener('hashchange',()=>{route=getRoute();render();scrollTo(0,0)});
-let rq=0;function schedule(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
+let rq=0;function schedule(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render();syncNative()})}
+const NATIVE=!!window.MackApp;let lastNat='';
+function syncNative(){if(!NATIVE||!ready)return;const me=meKey();const rs=me?(P(me).reminders||[]).filter(r=>r.on!==false).map(r=>({id:r.id,time:r.time,days:r.days&&r.days.length?r.days:[0,1,2,3,4,5,6],text:r.type==='missoes'?'Confira suas missões de hoje!':(r.label||RTYPES[r.type])})):[];const j=JSON.stringify(rs);if(j!==lastNat){lastNat=j;try{MackApp.setReminders(j)}catch(e){}}}
 let lastLv={},knownAch=null;
 function render(){
   if(!ready)return;const app=$('#app'),nav=$('#nav');ros.forEach(r=>r.disconnect());ros=[];
@@ -827,6 +829,8 @@ ${['daily','weekly','special'].map(f=>{const l=ms.filter(m=>m.freq===f);return l
 const ownerLabel=o=>({each:'Cada um',both:'Dupla',p1:'Só '+nm('p1'),p2:'Só '+nm('p2')}[o]||'');
 const RTYPES={alongamento:'Hora do alongamento',treino:'Treino programado',missoes:'Missões pendentes',avaliacao:'Avaliação periódica',outro:'Lembrete'};
 function remList(me){const rs=P(me).reminders||[];const np='Notification' in window?Notification.permission:'unsupported';
+  if(NATIVE)return `${rs.length?rs.map(r=>`<div class="lst"><span class="cdot" style="background:${r.on===false?'#94a3b8':'var(--org)'};width:40px;height:40px">${ic('bell')}</span><div class="sp"><b>${esc(r.time)} · ${esc(r.label||RTYPES[r.type])}</b><div class="small mute">${!r.days||r.days.length===7?'Todos os dias':r.days.map(d=>DOW[d]).join(', ')}${r.on===false?' · desligado':''}</div></div><button class="iconbtn" data-act="editrem" data-id="${r.id}" aria-label="Editar lembrete">${ic('edit')}</button></div>`).join(''):'<p class="mute">Nenhum lembrete. Crie poucos e certeiros, por exemplo alongamento às 7h e missões pendentes às 20h.</p>'}
+<div class="small mute" style="margin-top:10px">Os lembretes chegam como notificação neste celular, mesmo com o app fechado.</div><div class="row" style="margin-top:10px"><button class="btn ghost" data-act="natnotif">${ic('bell')}Permitir notificações</button></div>`;
   return `${rs.length?rs.map(r=>`<div class="lst"><span class="cdot" style="background:${r.on===false?'#94a3b8':'var(--org)'};width:40px;height:40px">${ic('bell')}</span><div class="sp"><b>${esc(r.time)} · ${esc(r.label||RTYPES[r.type])}</b><div class="small mute">${!r.days||r.days.length===7?'Todos os dias':r.days.map(d=>DOW[d]).join(', ')}${r.on===false?' · desligado':''}</div></div><button class="iconbtn" data-act="editrem" data-id="${r.id}" aria-label="Editar lembrete">${ic('edit')}</button></div>`).join('')
   :'<p class="mute">Nenhum lembrete. Crie poucos e certeiros, por exemplo alongamento às 7h e missões pendentes às 20h.</p>'}
 <div class="small mute" style="margin-top:10px">Os lembretes aparecem no topo da tela inicial na hora marcada.${np==='granted'?' As notificações do navegador estão ativas enquanto o app estiver aberto.':''} Para receber no celular mesmo com o app fechado, adicione ao calendário.</div>
@@ -888,7 +892,7 @@ function icsText(me){const rs=(P(me).reminders||[]).filter(r=>r.on!==false);cons
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mack Beach//PT','CALSCALE:GREGORIAN'];
   rs.forEach(r=>{const t=r.time.replace(':','')+'00';L.push('BEGIN:VEVENT',`UID:${r.id}@mackbeach`,`DTSTAMP:${d}T000000Z`,`DTSTART:${d}T${t}`,'DURATION:PT15M',`SUMMARY:Mack Beach: ${(r.label||RTYPES[r.type]).replace(/[,;\\]/g,' ')}`,`RRULE:FREQ=WEEKLY;BYDAY=${(r.days&&r.days.length?r.days:[0,1,2,3,4,5,6]).map(x=>BY[x]).join(',')}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Mack Beach','TRIGGER:PT0M','END:VALARM','END:VEVENT')});
   L.push('END:VCALENDAR');return L.join('\r\n')}
-async function offerFile(name,text,title){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios&&name.endsWith('.ics')){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(text);return}try{const bl=new Blob([text],{type:name.endsWith('.ics')?'text/calendar':'application/json'}),u=URL.createObjectURL(bl),an=document.createElement('a');an.href=u;an.download=name;document.body.appendChild(an);an.click();an.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Arquivo pronto','check');return}catch(e){}
+async function offerFile(name,text,title){if(NATIVE){try{MackApp.shareFile(name,text);return}catch(e){}}const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios&&name.endsWith('.ics')){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(text);return}try{const bl=new Blob([text],{type:name.endsWith('.ics')?'text/calendar':'application/json'}),u=URL.createObjectURL(bl),an=document.createElement('a');an.href=u;an.download=name;document.body.appendChild(an);an.click();an.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Arquivo pronto','check');return}catch(e){}
   modal(title,`<p class="small mute">Copie o conteúdo abaixo${name.endsWith('.ics')?' e salve como arquivo .ics para importar no calendário do celular':''}.</p><textarea readonly style="min-height:240px;font-size:12px;font-family:monospace">${esc(text)}</textarea><button class="btn blue" id="cp" style="margin-top:10px">${ic('copy')}Copiar</button>`,sh=>{sh.querySelector('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);toast('Copiado','copy')}catch(e){sh.querySelector('textarea').select();toast('Selecione e copie manualmente','copy')}}})}
 setInterval(()=>{const me=ready&&meKey();if(!me)return;const now=new Date(),hm=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
   if(hm==='00:00'||now.getSeconds()<30&&route==='inicio')schedule();
@@ -933,6 +937,7 @@ ${ai.map(t=>`<div class="attr"><b>${t.n}</b><div class="bar thin"><i style="widt
   case'newrem':remForm();break;
   case'editrem':remForm((P(me).reminders||[]).find(r=>r.id===b.dataset.id));break;
   case'delrem':savePlayer(me,{reminders:(P(me).reminders||[]).filter(r=>r.id!==b.dataset.id)});modalClose();toast('Lembrete excluído','trash');break;
+  case'natnotif':try{MackApp.requestNotifications()}catch(er){}toast('Se aparecer um pedido, toque em Permitir','bell');break;
   case'notif':try{const r=await Notification.requestPermission();toast(r==='granted'?'Notificações ativadas':'O navegador não permitiu notificações aqui. Use o calendário.','bell')}catch(er){toast('Notificações indisponíveis aqui. Use o calendário.','bell')}render();break;
   case'ics':offerFile('mack-beach-lembretes.ics',icsText(me),'Lembretes para o calendário');break;
   case'backup':offerFile(`mack-beach-backup-${today()}.json`,JSON.stringify(S,null,1),'Backup dos dados');break;
