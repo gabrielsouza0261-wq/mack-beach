@@ -565,7 +565,7 @@ function levelUp(k,L){const un=[];for(const[g,list]of Object.entries(ITEMS))list
 /* ---------- onboarding ---------- */
 function vOnboard(){const t=today();return `<div class="wrap" style="max-width:620px;padding-top:calc(30px + env(safe-area-inset-top))">
 <div class="row" style="justify-content:center;gap:0">${avatar(defAv('p1'),1,'').replace('class="av ','style="width:110px" class="av ')}${avatar(defAv('p2'),1,'').replace('class="av ','style="width:110px" class="av ')}</div>
-<h1 class="logo" style="color:var(--org);text-align:center;text-shadow:none">Mack <span style="display:inline;color:var(--sea)">Beach</span></h1>
+<img src="icon-512.png" alt="" width="96" height="96" style="display:block;margin:0 auto 6px;border-radius:22px;box-shadow:0 4px 14px #0002"><h1 class="logo" style="color:var(--org);text-align:center;text-shadow:none">Mack <span style="display:inline;color:var(--sea)">Beach</span></h1>
 <p style="text-align:center" class="mute">Monte a dupla e comece a jornada até o campeonato.</p>
 <form id="fOnb" class="panel">
 <h3>A dupla</h3><div class="f2"><div><label class="f" for="o1">Jogador 1</label><input id="o1" required maxlength="24" placeholder="Nome"></div><div><label class="f" for="o2">Jogador 2</label><input id="o2" required maxlength="24" placeholder="Nome"></div></div>
@@ -578,7 +578,7 @@ function vOnboard(){const t=today();return `<div class="wrap" style="max-width:6
 ${mode==='local'?'<p class="small mute">Modo local: o servidor de sincronização não está configurado, então os dados ficam só neste aparelho.</p>':''}
 </form></div>`}
 function vClaim(){return `<div class="wrap" style="max-width:620px;padding-top:calc(30px + env(safe-area-inset-top));text-align:center">
-<h1 class="logo" style="color:var(--org);text-shadow:none">Mack <span style="display:inline;color:var(--sea)">Beach</span></h1><p class="mute">Quem está jogando neste aparelho? Escolha seu personagem.</p>
+<img src="icon-512.png" alt="" width="96" height="96" style="display:block;margin:0 auto 6px;border-radius:22px;box-shadow:0 4px 14px #0002"><h1 class="logo" style="color:var(--org);text-shadow:none">Mack <span style="display:inline;color:var(--sea)">Beach</span></h1><p class="mute">Quem está jogando neste aparelho? Escolha seu personagem.</p>
 <div class="row" style="justify-content:center;gap:16px;margin-top:16px">${['p1','p2'].map(k=>`<button class="panel" style="width:min(240px,44vw);margin:0" data-act="claim" data-k="${k}">${avatar(P(k).avatar,levelOf(xpOf(k))).replace('class="av ','style="width:110px" class="av ')}<h3 style="margin:6px 0 2px">${esc(nm(k))}</h3><small class="mute" style="display:inline-flex;gap:4px;align-items:center">${P(k).pin?ic('lock')+'Com PIN':'Sou eu'}</small></button>`).join('')}</div>
 ${mode==='local'?'<p class="small mute" style="margin-top:16px">Modo local: sem sincronização.</p>':''}</div>`}
 function phasesDefault(a,b){const tot=Math.max(35,diffDays(a,b)),w=[.3,.25,.2,.25];const L=[['Construção da base física',['Fazer avaliação física inicial','Treinar força 2x por semana','Criar o hábito do alongamento diário']],['Desenvolvimento técnico',['Recepção consistente em 7 de 10 bolas','Saque viagem com 60% de acerto']],['Evolução tática',['Definir sistema de bloqueio e defesa','Jogar 4 amistosos contra outras duplas']],['Preparação competitiva',['Participar de um torneio preparatório','Simular rotina de dia de jogo']],['Semana do campeonato',['Sono e hidratação em dia','Treinos leves e revisão tática']]];
