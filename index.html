@@ -64,6 +64,28 @@ label.f{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12
 .xp{color:#d86a00;font-weight:700;white-space:nowrap}
 :root[data-theme=dark] .xp{color:var(--sun)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .xp{color:var(--sun)}}
+/* HOME simples */
+.btn.sm{min-height:34px;padding:5px 11px;font-size:13px;border-radius:11px}
+.home2 .hhead{display:flex;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 0 4px}
+.home2 .hhead h1{font-size:clamp(28px,7vw,38px);line-height:1.05;margin:0}
+.hdate2{color:var(--mute);font-weight:600;font-size:14px;margin-top:4px}.hdate2:first-letter{text-transform:uppercase}
+.cpill{text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;text-align:center;color:inherit;flex:none;box-shadow:0 4px 0 var(--line)}
+.cpill b{display:block;font-family:"Lilita One";font-size:28px;line-height:1;color:var(--org)}.cpill small{font-size:10.5px;font-weight:700;display:block;line-height:1.2}
+.water .wico{width:36px;height:36px;border-radius:12px;background:#dff3ff;color:#0f7fd6;display:grid;place-items:center;flex:none}
+:root[data-theme=dark] .water .wico{background:#0e3350;color:#6fd0ff}
+.wbig{margin-top:10px;font-weight:700}.wbig b{font-family:"Lilita One";font-weight:400;font-size:clamp(44px,12vw,56px);line-height:1;color:var(--sea)}
+.wbar{height:16px;margin-top:8px}
+.wbtns{display:flex;gap:8px;margin-top:14px}.wbtns .btn{flex:1;justify-content:center;font-size:16px}
+.wfoot{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:2px dashed var(--line);font-size:14px;flex-wrap:wrap}
+.wrem{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card2);color:var(--mute);border-radius:99px;padding:5px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.wrem.on{color:var(--sea);border-color:color-mix(in srgb,var(--sea) 45%,var(--line))}.wrem svg{width:16px;height:16px}
+.stats4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(min-width:760px){.stats4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{display:flex;flex-direction:column;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;text-decoration:none;color:inherit;box-shadow:0 4px 0 var(--line)}
+.stat .sl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}.stat .sl svg{width:16px;height:16px}
+.stat b{font-family:"Lilita One";font-weight:400;font-size:30px;line-height:1.05}.stat b small{font-size:16px;color:var(--mute)}
+.hero.hero2{margin:0 0 14px;border-radius:22px;min-height:330px;padding:10px 8px 0}
+.hero.hero2 .court{margin-top:auto}
 /* HERO */
 .hero{position:relative;margin:0 calc(-1*max(4vw,14px));padding:calc(14px + env(safe-area-inset-top)) max(4vw,14px) 0;overflow:hidden;color:#fff;min-height:440px;display:flex;flex-direction:column}
 .hero>svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
@@ -395,8 +417,8 @@ function avatar(a,lvl=1,cls=''){
 function medalSVG(color,iconName){return `<svg class="m" viewBox="0 0 60 60"><path d="M18 2h10l4 16H22zM32 2h10l-4 16h-10z" fill="#1690e8"/><circle cx="30" cy="36" r="20" fill="${color}" stroke="#00000030" stroke-width="3"/><circle cx="30" cy="36" r="14" fill="none" stroke="#ffffff80" stroke-width="2"/><g transform="translate(20 26) scale(.85)" style="stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><use href="#i-${iconName}"/></g></svg>`}
 
 /* ---------- store: shared db or local fallback ---------- */
-const COLS=['players','app','missions','completions','trainings','evals'];
-const S={players:{},app:{},missions:{},completions:{},trainings:{},evals:{}};
+const COLS=['players','app','missions','completions','trainings','evals','water'];
+const S={players:{},app:{},missions:{},completions:{},trainings:{},evals:{},water:{}};
 let db=null,mode='loading',ready=false,canWrite=true,seeding=false;
 const cfg=()=>{const c=S.app.config||{};return {...DEFCFG,...c,xp:{...DEFCFG.xp,...(c.xp||{})},levels:(c.levels&&c.levels.length?c.levels:DEFCFG.levels)}};
 function saveLocal(){try{localStorage.setItem('mb_data',JSON.stringify(S))}catch(e){}}
@@ -541,7 +563,7 @@ const getRoute=()=>{const h=location.hash.slice(1);return[...ROUTES.map(r=>r[0])
 addEventListener('hashchange',()=>{route=getRoute();render();scrollTo(0,0)});
 let rq=0;function schedule(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render();syncNative()})}
 const NATIVE=!!window.MackApp;let lastNat='';
-function syncNative(){if(!NATIVE||!ready)return;const me=meKey();const rs=me?(P(me).reminders||[]).filter(r=>r.on!==false).map(r=>({id:r.id,time:r.time,days:r.days&&r.days.length?r.days:[0,1,2,3,4,5,6],text:r.type==='missoes'?'Confira suas missões de hoje!':(r.label||RTYPES[r.type])})):[];const j=JSON.stringify(rs);if(j!==lastNat){lastNat=j;try{MackApp.setReminders(j)}catch(e){}}}
+function syncNative(){if(!NATIVE||!ready)return;const me=meKey();const rs=me?(P(me).reminders||[]).filter(r=>r.on!==false).map(r=>({id:r.id,time:r.time,days:r.days&&r.days.length?r.days:[0,1,2,3,4,5,6],text:r.type==='missoes'?'Confira suas missões de hoje!':(r.label||RTYPES[r.type])})):[];if(me&&wRemOn(me))WTIMES.forEach(t=>rs.push({id:'w'+t,time:t,days:[0,1,2,3,4,5,6],text:'Hora de beber água! 💧'}));const j=JSON.stringify(rs);if(j!==lastNat){lastNat=j;try{MackApp.setReminders(j)}catch(e){}}}
 let lastLv={},knownAch=null;
 function render(){
   if(!ready)return;const app=$('#app'),nav=$('#nav');ros.forEach(r=>r.disconnect());ros=[];
@@ -621,7 +643,8 @@ function plCard(k,me){const a=P(k),x=xpOf(k),L=levelOf(x),lo=thr(L),hi=thr(L+1),
 function dueReminders(me){const now=new Date(),hm=`${pad(now.getHours())}:${pad(now.getMinutes())}`,dis=JSON.parse(ls('mb_dis_'+today())||'[]');
   const pend=todayMissions(me).filter(x=>!x.done).length;
   return(P(me).reminders||[]).filter(r=>r.on!==false&&(!r.days||!r.days.length||r.days.includes(now.getDay()))&&r.time<=hm&&!dis.includes(r.id)).filter(r=>r.type!=='missoes'||pend>0)
-  .map(r=>({...r,text:r.type==='missoes'?`Você ainda tem ${pend} ${pend>1?'missões':'missão'} hoje.`:r.label||RTYPES[r.type]})).slice(0,2)}
+  .map(r=>({...r,text:r.type==='missoes'?`Você ainda tem ${pend} ${pend>1?'missões':'missão'} hoje.`:r.label||RTYPES[r.type]}))
+  .concat(wRemOn(me)&&wMl(me)<wGoal(me)?WTIMES.filter(t=>t<=hm).slice(-1).filter(t=>!dis.includes('w'+t)).map(t=>({id:'w'+t,time:t,water:1,text:`Hora de beber água. Faltam ${fmt(wGoal(me)-wMl(me))} ml.`})):[]).slice(-2)}
 function todayMissions(me){return arr('missions').filter(m=>m.active!==false&&m.freq==='daily'&&scheduledToday(m)&&(m.owner==='each'||m.owner===me||m.owner==='both'))
   .map(m=>{const who=m.owner==='each'?me:m.owner;return{m,who,done:status(m,who)==='done'}})}
 function misRow(m,who,me){const st=status(m,who),pr=progress(m,who),auto=!!pr,id=compId(m,who,periodOf(m));
@@ -639,22 +662,40 @@ function missionList(me,tab){let rows;
   rows.sort((a,b)=>(status(a[0],a[1])==='done')-(status(b[0],b[1])==='done'));
   if(!rows.length)return `<div class="empty">${ic('target')}<div>Nenhuma missão ${tab==='hoje'?'para hoje':tab==='semana'?'semanal':'especial'} ativa.</div><button class="btn" style="margin-top:10px" data-act="newmis" data-freq="${tab==='hoje'?'daily':tab==='semana'?'weekly':'special'}">${ic('plus')}Criar missão</button></div>`;
   return rows.map(([m,w])=>misRow(m,w,me)).join('')}
-function vHome(){const me=meKey(),c=cfg(),t=today(),days=Math.max(0,diffDays(t,c.champDate)),prep=prepPct(),ph=curPhase();
+/* ---------- água ---------- */
+const WTIMES=['08:00','10:00','12:00','14:00','16:00','18:00','20:00','22:00'];
+const wGoal=k=>+P(k).waterGoal||2500;
+const wMl=(k,d)=>+((S.water[k+'__'+(d||today())]||{}).ml)||0;
+const wRemOn=k=>P(k).waterRem!==false;
+function wNext(){const now=new Date(),hm=`${pad(now.getHours())}:${pad(now.getMinutes())}`;return WTIMES.find(t=>t>hm)||null}
+async function addWater(me,delta,el){const before=wMl(me),ml=Math.max(0,before+delta),g=wGoal(me);
+  await put('water',me+'__'+today(),{who:me,date:today(),ml,t:Date.now()});
+  if(delta>0&&before<g&&ml>=g){toast('Meta de água batida!','drop');
+    const hm=todayMissions(me).find(x=>/hidrata|água|agua/i.test(x.m.title||'')&&!x.done);
+    if(hm){const m=hm.m,id=compId(m,hm.who,periodOf(m));burst(el,+m.xp||0);await put('completions',id,{mid:m.id,who:hm.who,period:periodOf(m),date:today(),xp:+m.xp||0,title:m.title||'',by:me})}}}
+function waterCard(me){const ml=wMl(me),g=wGoal(me),pct=Math.min(100,Math.round(ml/g*100)),o=other(me),om=wMl(o),og=wGoal(o),nx=wNext();
+  return `<section class="panel water"><div class="row" style="flex-wrap:nowrap"><span class="wico">${ic('drop')}</span><h2 class="sp">Água</h2><button class="btn ghost sm" data-act="wgoal">Meta ${fmt(g/1000)} L</button></div>
+<div class="wbig"><b>${fmt(ml)}</b> ml <span class="mute">de ${fmt(g)} ml</span></div>
+<div class="bar blue wbar"><i style="width:${pct}%"></i></div>
+<div class="small mute" style="margin-top:6px">${ml>=g?'Meta de hoje batida. Boa!':`Faltam ${fmt(g-ml)} ml · ${pct}%`}</div>
+<div class="wbtns"><button class="btn blue" data-act="water" data-ml="250">+250 ml</button><button class="btn blue" data-act="water" data-ml="500">+500 ml</button><button class="iconbtn" data-act="water" data-ml="-250" aria-label="Desfazer 250 ml" ${ml?'':'disabled'}>${ic('x')}</button></div>
+<div class="wfoot"><span>${esc(nm(o))}: <b>${fmt(om)} ml</b>${om>=og?' ✓':''}</span><span class="sp"></span><button class="wrem ${wRemOn(me)?'on':''}" data-act="wrem">${ic('bell')}${wRemOn(me)?(nx?'Próximo às '+nx.slice(0,2)+'h':'Amanhã às 8h'):'Lembretes desligados'}</button></div></section>`}
+function vHome(){const me=meKey(),c=cfg(),t=today(),days=Math.max(0,diffDays(t,c.champDate)),prep=prepPct();
   const tm=todayMissions(me),done=tm.filter(x=>x.done).length,xpLeft=tm.filter(x=>!x.done).reduce((a,x)=>a+(+x.m.xp||0),0);
-  const rem=dueReminders(me);
-  return `<div class="wrap"><section class="hero">${scene()}
-<div class="htop"><div><div class="logo">Mack<span>Beach</span></div><div class="hdate">${esc(fmtLong(t))}</div></div>
-<a class="count" href="#campeonato" style="text-decoration:none"><b>${fmt(days)}</b><small>dias para o<br>campeonato</small></a></div>
-<div class="prep"><div class="row"><span>Preparação geral</span><span class="sp"></span><b>${prep}%</b></div><div class="bar" style="margin-top:6px"><i style="width:${prep}%"></i></div><div class="small" style="margin-top:4px;opacity:.9">${ph?'Fase atual: '+esc(ph.name):'Jornada até '+esc(fmtDY(c.champDate))}</div></div>
-<div class="court">${plCard(me==='p2'?'p2':'p1',me)}<div></div>${plCard(me==='p2'?'p1':'p2',me)}</div></section>
-${rem.map(r=>`<div class="remind">${ic('bell')}<div class="sp"><b>${esc(r.time)}</b> · ${esc(r.text)}</div><button class="iconbtn" data-act="dismiss" data-id="${r.id}" aria-label="Dispensar">${ic('x')}</button></div>`).join('')}
-<div class="grid2"><section class="panel"><div class="row" style="margin-bottom:12px;flex-wrap:nowrap"><div class="sp"><h2>Missões</h2><div class="small mute">${done}/${tm.length} de hoje concluídas${xpLeft?` · ainda valem <span class="xp">${xpLeft} XP</span>`:''}</div></div><button class="iconbtn" data-act="newmis" data-freq="${misTab==='hoje'?'daily':misTab==='semana'?'weekly':'special'}" aria-label="Nova missão">${ic('plus')}</button></div>
+  const rem=dueReminders(me),h=new Date().getHours(),greet=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  const ws=weekStart(t),wk=periodStats(me,ws,addDays(ws,6)),st=curStreak(activeDays(me));
+  return `<div class="wrap home2"><div class="hhead"><div class="sp"><h1>${greet}, ${esc(nm(me))}</h1><div class="hdate2">${esc(fmtLong(t).replace(/ de \d{4}$/,''))}</div></div><a class="cpill" href="#campeonato"><b>${fmt(days)}</b><small>dias para o<br>campeonato</small></a></div>
+${rem.map(r=>`<div class="remind">${ic(r.water?'drop':'bell')}<div class="sp"><b>${esc(r.time)}</b> · ${esc(r.text)}</div><button class="iconbtn" data-act="dismiss" data-id="${r.id}" aria-label="Dispensar">${ic('x')}</button></div>`).join('')}
+${waterCard(me)}
+<div class="stats4">
+<a class="stat" href="#missoes" data-act="scrollmis"><span class="sl">${ic('check')}Missões</span><b>${done}<small>/${tm.length}</small></b><span class="small mute">${xpLeft?`valem ${xpLeft} XP`:'tudo feito hoje'}</span></a>
+<a class="stat" href="#campeonato"><span class="sl">${ic('trophy')}Preparação</span><b>${prep}<small>%</small></b><div class="bar thin"><i style="width:${prep}%"></i></div></a>
+<a class="stat" href="#treinos"><span class="sl">${ic('dumb')}Treinos</span><b>${wk.n}</b><span class="small mute">nesta semana</span></a>
+<div class="stat"><span class="sl">${ic('flame')}Sequência</span><b>${st}<small> dias</small></b><span class="small mute">seguidos ativos</span></div></div>
+<section class="hero hero2">${scene()}<div class="court">${plCard(me==='p2'?'p2':'p1',me)}<div></div>${plCard(me==='p2'?'p1':'p2',me)}</div></section>
+<section class="panel" id="misPanel"><div class="row" style="margin-bottom:12px;flex-wrap:nowrap"><div class="sp"><h2>Missões</h2><div class="small mute">${done}/${tm.length} de hoje concluídas${xpLeft?` · ainda valem <span class="xp">${xpLeft} XP</span>`:''}</div></div><button class="iconbtn" data-act="newmis" data-freq="${misTab==='hoje'?'daily':misTab==='semana'?'weekly':'special'}" aria-label="Nova missão">${ic('plus')}</button></div>
 <div class="tabsx">${[['hoje','Hoje'],['semana','Semana'],['especiais','Especiais']].map(([k,n])=>`<button class="${misTab===k?'on':''}" data-act="mtab" data-k="${k}">${n}</button>`).join('')}</div>
-<div style="margin-top:4px">${missionList(me,misTab)}</div></section>
-<section class="panel"><div class="row"><h2 class="sp">Atalhos</h2></div><div class="tiles" style="margin-top:10px">
-<button class="tile" data-act="newtrain" style="text-align:left">${ic('dumb')}<b style="display:block;margin-top:6px">Registrar treino</b><small>Ganhe XP e alimente seus atributos</small></button>
-<button class="tile" data-act="neweval" style="text-align:left">${ic('target')}<b style="display:block;margin-top:6px">Nova avaliação</b><small>Meça a evolução real das habilidades</small></button></div>
-${weekStrip(me)}</section></div></div>`}
+<div style="margin-top:4px">${missionList(me,misTab)}</div>${weekStrip(me)}</section></div>`}
 function weekStrip(me){const ws=weekStart(today()),act=activeDays(me),pa=activeDays(other(me));
   return `<h3 style="margin-top:18px">Esta semana</h3><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center">${[0,1,2,3,4,5,6].map(i=>{const d=addDays(ws,i),dd=parse(d);const a=act.has(d),b=pa.has(d),fut=d>today();
   return `<div style="border-radius:12px;padding:6px 0;background:${a?'var(--org)':'var(--card2)'};color:${a?'#fff':'inherit'};border:2px solid ${d===today()?'var(--ink)':'var(--line)'};opacity:${fut?.5:1}"><div class="small" style="font-weight:700">${DOW[dd.getDay()]}</div><div style="font-family:'Lilita One';font-size:18px">${dd.getDate()}</div><div style="height:6px;width:6px;border-radius:50%;margin:2px auto 0;background:${b?'var(--p2)':'transparent'}"></div></div>`}).join('')}</div>
@@ -891,6 +932,7 @@ function cfgForm(){const c=cfg();modal('Campeonato e pontuação',`<form id="fC"
 function icsText(me){const rs=(P(me).reminders||[]).filter(r=>r.on!==false);const BY=['SU','MO','TU','WE','TH','FR','SA'];const d=today().replace(/-/g,'');
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mack Beach//PT','CALSCALE:GREGORIAN'];
   rs.forEach(r=>{const t=r.time.replace(':','')+'00';L.push('BEGIN:VEVENT',`UID:${r.id}@mackbeach`,`DTSTAMP:${d}T000000Z`,`DTSTART:${d}T${t}`,'DURATION:PT15M',`SUMMARY:Mack Beach: ${(r.label||RTYPES[r.type]).replace(/[,;\\]/g,' ')}`,`RRULE:FREQ=WEEKLY;BYDAY=${(r.days&&r.days.length?r.days:[0,1,2,3,4,5,6]).map(x=>BY[x]).join(',')}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Mack Beach','TRIGGER:PT0M','END:VALARM','END:VEVENT')});
+  if(wRemOn(me))WTIMES.forEach(tm=>{const t=tm.replace(':','')+'00';L.push('BEGIN:VEVENT',`UID:agua${t}@mackbeach`,`DTSTAMP:${d}T000000Z`,`DTSTART:${d}T${t}`,'DURATION:PT5M','SUMMARY:Mack Beach: beber água','RRULE:FREQ=DAILY','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Beber água','TRIGGER:PT0M','END:VALARM','END:VEVENT')});
   L.push('END:VCALENDAR');return L.join('\r\n')}
 async function offerFile(name,text,title){if(NATIVE){try{MackApp.shareFile(name,text);return}catch(e){}}const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios&&name.endsWith('.ics')){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(text);return}try{const bl=new Blob([text],{type:name.endsWith('.ics')?'text/calendar':'application/json'}),u=URL.createObjectURL(bl),an=document.createElement('a');an.href=u;an.download=name;document.body.appendChild(an);an.click();an.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Arquivo pronto','check');return}catch(e){}
   modal(title,`<p class="small mute">Copie o conteúdo abaixo${name.endsWith('.ics')?' e salve como arquivo .ics para importar no calendário do celular':''}.</p><textarea readonly style="min-height:240px;font-size:12px;font-family:monospace">${esc(text)}</textarea><button class="btn blue" id="cp" style="margin-top:10px">${ic('copy')}Copiar</button>`,sh=>{sh.querySelector('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);toast('Copiado','copy')}catch(e){sh.querySelector('textarea').select();toast('Selecione e copie manualmente','copy')}}})}
@@ -899,7 +941,8 @@ setInterval(()=>{const me=ready&&meKey();if(!me)return;const now=new Date(),hm=`
   if(!('Notification' in window)||Notification.permission!=='granted')return;const sent=JSON.parse(ls('mb_ns_'+today())||'[]');
   (P(me).reminders||[]).filter(r=>r.on!==false&&r.time===hm&&(!r.days||r.days.includes(now.getDay()))&&!sent.includes(r.id)).slice(0,1).forEach(r=>{
     const pend=todayMissions(me).filter(x=>!x.done).length;if(r.type==='missoes'&&!pend)return;
-    try{new Notification('Mack Beach',{body:r.type==='missoes'?`Você ainda tem ${pend} missões hoje.`:(r.label||RTYPES[r.type])})}catch(e){}sent.push(r.id);ls('mb_ns_'+today(),JSON.stringify(sent))})},30000);
+    try{new Notification('Mack Beach',{body:r.type==='missoes'?`Você ainda tem ${pend} missões hoje.`:(r.label||RTYPES[r.type])})}catch(e){}sent.push(r.id);ls('mb_ns_'+today(),JSON.stringify(sent))});
+  if(!NATIVE&&wRemOn(me)&&WTIMES.includes(hm)&&!sent.includes('w'+hm)&&wMl(me)<wGoal(me)){try{new Notification('Mack Beach',{body:'Hora de beber água!'})}catch(e){}sent.push('w'+hm);ls('mb_ns_'+today(),JSON.stringify(sent))}},30000);
 
 /* ---------- actions ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,me=meKey();
@@ -916,6 +959,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case'goprof':location.hash='perfil';break;
   case'peek':{const k=b.dataset.k,ai=attrInfo(k),s=stats(k);modal(nm(k),`<div class="avedit">${avatar(P(k).avatar,levelOf(s.xp))}<div><div class="mute">Nível ${levelOf(s.xp)} · ${esc(levelName(levelOf(s.xp)))}</div><div class="tiles" style="margin-top:10px"><div class="tile"><span class="big">${s.n}</span><small>treinos</small></div><div class="tile"><span class="big">${s.cur}</span><small>dias seguidos</small></div></div>
 ${ai.map(t=>`<div class="attr"><b>${t.n}</b><div class="bar thin"><i style="width:${t.v??0}%"></i></div><span class="v">${t.v??'<span class=mute>'+t.load+'h</span>'}</span></div>`).join('')}</div></div>`);break}
+  case'water':b.disabled=true;await addWater(me,+b.dataset.ml,b);break;
+  case'wrem':savePlayer(me,{waterRem:!wRemOn(me)});toast(!wRemOn(me)?'Lembretes de água desligados':'Lembretes de água a cada 2h, das 8h às 22h','drop');break;
+  case'wgoal':modal('Meta diária de água',`<p class="small mute" style="margin-top:0">Para quem treina na areia e no sol, o ideal costuma ficar entre 2,5 e 3,5 litros.</p><div class="chips">${[2000,2500,3000,3500,4000].map(v=>`<button class="chip ${wGoal(me)===v?'on':''}" data-act="wgoalset" data-v="${v}">${fmt(v/1000)} L</button>`).join('')}</div>`);break;
+  case'wgoalset':savePlayer(me,{waterGoal:+b.dataset.v});modalClose();toast('Meta de água salva','drop');break;
+  case'scrollmis':e.preventDefault();document.getElementById('misPanel')?.scrollIntoView({behavior:'smooth'});break;
   case'dismiss':{const k='mb_dis_'+today(),l=JSON.parse(ls(k)||'[]');l.push(b.dataset.id);ls(k,JSON.stringify(l));render();break}
   case'newtrain':trainForm();break;
   case'edittrain':trainForm({id:b.dataset.id,...S.trainings[b.dataset.id]});break;
