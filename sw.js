@@ -1,5 +1,5 @@
 // Abre o app mesmo sem internet: tenta a rede primeiro e guarda uma cópia dos arquivos do próprio site.
-const CACHE = 'mack-beach-v5';
+const CACHE = 'mack-beach-v6';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', e => {

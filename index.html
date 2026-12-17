@@ -500,6 +500,7 @@ const periodOf=m=>m.freq==='daily'?today():m.freq==='weekly'?weekStart(today()):
 const compId=(m,who,per)=>`${m.id}__${who}__${per}`;
 const scheduledToday=m=>m.freq!=='daily'||!m.days||!m.days.length||m.days.includes(new Date().getDay());
 function progress(m,who){const g=m.goal||{type:'manual'};if(g.type==='manual')return null;
+  if(g.type==='water'){const ps=who==='both'?['p1','p2']:[who];return[Math.min(...ps.map(p=>wMl(p))),Math.max(...ps.map(p=>wGoal(p)))]}
   const n=+g.n||1;let ts=trainingsOf(who);
   if(m.freq==='weekly'){const a=weekStart(today()),b=addDays(a,6);ts=ts.filter(t=>t.date>=a&&t.date<=b)}
   if(g.cat&&g.cat!=='any')ts=ts.filter(t=>t.cat===g.cat);
@@ -614,11 +615,9 @@ function phasesDefault(a,b){const tot=Math.max(35,diffDays(a,b)),w=[.3,.25,.2,.2
   L.forEach(([n,g],i)=>{let s=cur,e=i<4?addDays(a,Math.round(tot*w.slice(0,i+1).reduce((x,y)=>x+y,0))-(i===3?7:1)):b;if(i===3)e=addDays(finalStart,-1);if(i===4)s=finalStart;
     out.push({id:uid()+i,name:n,start:s,end:e,goals:g.map(t=>({id:uid()+Math.random().toString(36).slice(2,5),t,done:false}))});cur=addDays(e,1)});return out}
 function suggestedMissions(){const all=[0,1,2,3,4,5,6],wk=[1,2,3,4,5];return[
-{title:'Alongamento de 10 minutos',desc:'Posterior, quadril, ombros e panturrilha.',minutes:10,xp:10,freq:'daily',owner:'each',days:all,goal:{type:'manual'}},
-{title:'Mobilidade',desc:'Tornozelo, quadril e coluna torácica.',minutes:10,xp:15,freq:'daily',owner:'each',days:all,goal:{type:'manual'}},
-{title:'Hidratação em dia',desc:'Beber pelo menos 2,5 litros de água.',minutes:0,xp:10,freq:'daily',owner:'each',days:all,goal:{type:'manual'}},
-{title:'Fundamentos com bola',desc:'Toque, manchete e controle, 20 minutos.',minutes:20,xp:25,freq:'daily',owner:'each',days:wk,goal:{type:'manual'}},
-{title:'Core e prevenção',desc:'Prancha, ponte e manguito rotador.',minutes:15,xp:20,freq:'daily',owner:'each',days:[1,3,5],goal:{type:'manual'}},
+{title:'Mobilidade e alongamento',desc:'Alongar e soltar: posterior, quadril, ombros, tornozelo e coluna.',minutes:10,xp:20,freq:'daily',owner:'each',days:all,goal:{type:'manual'}},
+{title:'Hidratação em dia',desc:'Conclui sozinha quando você bate a meta de água no card de Água.',minutes:0,xp:10,freq:'daily',owner:'each',days:all,goal:{type:'water'}},
+{title:'Fundamentos com bola',desc:'Toque e controle de bola, pode ser com bola de 2 kg. 10 minutos.',minutes:10,xp:25,freq:'daily',owner:'each',days:wk,goal:{type:'manual'}},
 {title:'3 treinos na semana',desc:'Qualquer tipo de treino conta.',minutes:0,xp:80,freq:'weekly',owner:'each',goal:{type:'trainings',cat:'any',n:3}},
 {title:'Fortalecimento 2x',desc:'Duas sessões de fortalecimento.',minutes:0,xp:60,freq:'weekly',owner:'each',goal:{type:'trainings',cat:'forca',n:2}},
 {title:'Fundamentos na semana',desc:'Uma sessão dedicada a fundamentos.',minutes:0,xp:40,freq:'weekly',owner:'each',goal:{type:'trainings',cat:'fundamentos',n:1}},
@@ -661,7 +660,7 @@ function misRow(m,who,me){const st=status(m,who),pr=progress(m,who),auto=!!pr,id
 <div><b class="t">${esc(m.title)}</b>${m.desc?`<p>${esc(m.desc)}</p>`:''}<div class="meta">${+m.minutes?`<span>${ic('clock')}${m.minutes} min</span>`:''}<span class="xp">+${m.xp} XP</span>${per}
 ${who==='both'?'<span class="tag">Dupla</span>':''}${partner?`<span class="pchip ${pd?'ok':''}">${esc(nm(partner))} ${pd?'fez':'pendente'}</span>`:''}${doneBy?`<span class="pchip ok">por ${esc(nm(doneBy))}</span>`:''}${st==='expired'?'<span class="tag">Expirada</span>':''}</div>
 ${pr?`<div class="bar thin blue" style="margin-top:8px"><i style="width:${Math.min(100,pr[0]/pr[1]*100)}%"></i></div><div class="small mute">${fmt(pr[0])} / ${fmt(pr[1])} ${goalUnit(m.goal)}</div>`:''}</div></div>`}
-const goalUnit=g=>({trainings:`treinos${g.cat&&g.cat!=='any'?' de '+CATS[g.cat].n.toLowerCase():''}`,hours:'horas',eval:'avaliações',streak:'dias seguidos',improve:'pontos de evolução',level:'nível'}[g.type]||'');
+const goalUnit=g=>({trainings:`treinos${g.cat&&g.cat!=='any'?' de '+CATS[g.cat].n.toLowerCase():''}`,hours:'horas',eval:'avaliações',streak:'dias seguidos',improve:'pontos de evolução',level:'nível',water:'ml de água'}[g.type]||'');
 function missionList(me,tab){let rows;
   if(tab==='hoje')rows=todayMissions(me).map(x=>[x.m,x.who]);
   else rows=arr('missions').filter(m=>m.active!==false&&m.freq===(tab==='semana'?'weekly':'special')&&(m.owner==='each'||m.owner===me||m.owner==='both')).map(m=>[m,m.owner==='each'?me:m.owner]);
@@ -676,9 +675,8 @@ const wRemOn=k=>P(k).waterRem!==false;
 function wNext(){const now=new Date(),hm=`${pad(now.getHours())}:${pad(now.getMinutes())}`;return WTIMES.find(t=>t>hm)||null}
 async function addWater(me,delta,el){const before=wMl(me),ml=Math.max(0,before+delta),g=wGoal(me);
   await put('water',me+'__'+today(),{who:me,date:today(),ml,t:Date.now()});
-  if(delta>0&&before<g&&ml>=g){toast('Meta de água batida!','drop');
-    const hm=todayMissions(me).find(x=>/hidrata|água|agua/i.test(x.m.title||'')&&!x.done);
-    if(hm){const m=hm.m,id=compId(m,hm.who,periodOf(m));burst(el,+m.xp||0);await put('completions',id,{mid:m.id,who:hm.who,period:periodOf(m),date:today(),xp:+m.xp||0,title:m.title||'',by:me})}}}
+  if(delta>0&&before<g&&ml>=g)toast('Meta de água batida!','drop');
+  if(ml<g)for(const m of arr('missions'))if(m.goal&&m.goal.type==='water'&&m.freq==='daily'&&(m.owner==='each'||m.owner===me)){const who=m.owner==='each'?me:m.owner,id=compId(m,who,periodOf(m));if(S.completions[id])await del('completions',id)}}
 function waterMini(me){const ml=wMl(me),g=wGoal(me),pct=Math.min(100,Math.round(ml/g*100)),nx=wNext(),o=other(me);
   return `<section class="wmini"><span class="wico">${ic('drop')}</span><div class="sp" style="min-width:0"><div class="row" style="gap:6px;flex-wrap:nowrap"><b>${fmt(ml)}</b><button class="linkbtn small mute" style="white-space:nowrap;text-decoration:none;color:var(--mute)" data-act="wgoal" aria-label="Mudar meta de água">/ ${fmt(g)} ml</button><span class="sp"></span><button class="wrem ${wRemOn(me)?'on':''}" data-act="wrem" aria-label="Lembretes de água">${ic('bell')}${wRemOn(me)?(nx?nx.slice(0,2)+'h':'8h'):'off'}</button></div>
 <div class="bar blue thin" style="margin-top:6px"><i style="width:${pct}%"></i></div><div class="small mute" style="margin-top:4px">${ml>=g?'Meta batida!':`Faltam ${fmt(g-ml)} ml`} · ${esc(nm(o))}: ${fmt(wMl(o))} ml</div></div>
@@ -895,7 +893,7 @@ function savePlayer(k,patch){put('players',k,{...P(k),...patch})}
 /* ---------- mission form ---------- */
 function misForm(m,preset={}){const me=meKey();const isNew=!m;m=m||{title:'',desc:'',minutes:10,xp:15,freq:preset.freq||'daily',owner:preset.owner||'each',days:[0,1,2,3,4,5,6],goal:{type:'manual',cat:'any',n:1},deadline:'',active:true};
   const hist=isNew?[]:arr('completions').filter(c=>c.mid===m.id).sort((a,b)=>b.date.localeCompare(a.date));
-  const gt={daily:[['manual','Marcar manualmente']],weekly:[['manual','Marcar manualmente'],['trainings','Qtd. de treinos'],['hours','Horas de treino'],['eval','Fazer avaliação']],special:[['manual','Marcar manualmente'],['trainings','Total de treinos'],['hours','Total de horas'],['streak','Dias seguidos'],['improve','Evoluir atributo (pontos)'],['level','Alcançar nível']]};
+  const gt={daily:[['manual','Marcar manualmente'],['water','Meta de água do dia']],weekly:[['manual','Marcar manualmente'],['trainings','Qtd. de treinos'],['hours','Horas de treino'],['eval','Fazer avaliação']],special:[['manual','Marcar manualmente'],['trainings','Total de treinos'],['hours','Total de horas'],['streak','Dias seguidos'],['improve','Evoluir atributo (pontos)'],['level','Alcançar nível']]};
   modal(isNew?'Nova missão':'Editar missão',`<form id="fM"><label class="f" for="mT">Nome</label><input id="mT" value="${esc(m.title)}" maxlength="70" required placeholder="Ex.: Alongamento de 10 minutos">
 <label class="f" for="mD">Descrição</label><input id="mD" value="${esc(m.desc)}" maxlength="140">
 <div class="f2"><div><label class="f" for="mMin">Tempo estimado (min)</label><input id="mMin" type="number" min="0" max="300" value="${+m.minutes||0}"></div><div><label class="f" for="mXp">Recompensa (XP)</label><input id="mXp" type="number" min="0" max="5000" value="${+m.xp||0}" required></div></div>
@@ -910,7 +908,7 @@ ${!isNew?`<h3 style="margin-top:16px">Histórico de conclusão</h3>${hist.length
 <div class="row" style="margin-top:16px">${!isNew?`<button type="button" class="btn danger" data-act="delmis" data-id="${m.id}">${ic('trash')}Excluir</button>`:''}<span class="sp"></span><button class="btn pri">${ic('check')}Salvar missão</button></div></form>`,sh=>{
     single(sh,'#mF');single(sh,'#mO');multi(sh,'#mDays');const G=sh.querySelector('#mG');
     const sync=()=>{const f=sh.querySelector('#mF .on').dataset.v,cur=G.value||m.goal?.type||'manual';G.innerHTML=gt[f].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');G.value=gt[f].some(x=>x[0]===cur)?cur:'manual';
-      sh.querySelector('#mDaysW').hidden=f!=='daily';sh.querySelector('#mDlW').hidden=f!=='special';const g=G.value;sh.querySelector('#mGx').hidden=g==='manual'||g==='eval';sh.querySelector('#mCat').parentElement.hidden=!['trainings','hours'].includes(g);
+      sh.querySelector('#mDaysW').hidden=f!=='daily';sh.querySelector('#mDlW').hidden=f!=='special';const g=G.value;sh.querySelector('#mGx').hidden=g==='manual'||g==='eval'||g==='water';sh.querySelector('#mCat').parentElement.hidden=!['trainings','hours'].includes(g);
       sh.querySelector('#mHint').textContent=g==='manual'?'Vocês marcam como concluída na tela inicial.':'Concluída automaticamente quando a meta é atingida pelos registros'+(sh.querySelector('#mO .on').dataset.v==='both'?' (para a dupla contam os treinos com os dois presentes).':'.')};
     sh.querySelector('#mF').addEventListener('click',()=>setTimeout(sync));sh.querySelector('#mO').addEventListener('click',()=>setTimeout(sync));G.onchange=sync;G.value=m.goal?.type||'manual';sync();
     sh.querySelector('#fM').onsubmit=e=>{e.preventDefault();const f=sh.querySelector('#mF .on').dataset.v;const days=[...sh.querySelectorAll('#mDays .on')].map(b=>+b.dataset.v);if(f==='daily'&&!days.length){toast('Escolha ao menos um dia','cal');return}
@@ -959,7 +957,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
     if(who!==me&&who!=='both')return;
     if(S.completions[id]){await del('completions',id);toast('Missão desmarcada','x')}
     else{b.closest('.mis').classList.add('done');b.classList.add('pop');burst(b,+m.xp||0);await put('completions',id,{mid:m.id,who,period:periodOf(m),date:today(),xp:+m.xp||0,title:m.title||'',by:me})}break}
-  case'autoinfo':toast('Esta missão é concluída automaticamente pelos seus registros.','bolt');break;
+  case'autoinfo':toast(S.missions[b.dataset.mid]?.goal?.type==='water'?'Adicione água no card de Água: a missão conclui sozinha ao bater a meta.':'Esta missão é concluída automaticamente pelos seus registros.','bolt');break;
   case'goprof':location.hash='perfil';break;
   case'peek':{const k=b.dataset.k,ai=attrInfo(k),s=stats(k);modal(nm(k),`<div class="avedit">${avatar(P(k).avatar,levelOf(s.xp))}<div><div class="mute">Nível ${levelOf(s.xp)} · ${esc(levelName(levelOf(s.xp)))}</div><div class="tiles" style="margin-top:10px"><div class="tile"><span class="big">${s.n}</span><small>treinos</small></div><div class="tile"><span class="big">${s.cur}</span><small>dias seguidos</small></div></div>
 ${ai.map(t=>`<div class="attr"><b>${t.n}</b><div class="bar thin"><i style="width:${t.v??0}%"></i></div><span class="v">${t.v??'<span class=mute>'+t.load+'h</span>'}</span></div>`).join('')}</div></div>`);break}
