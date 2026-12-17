@@ -64,6 +64,12 @@ label.f{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12
 .xp{color:#d86a00;font-weight:700;white-space:nowrap}
 :root[data-theme=dark] .xp{color:var(--sun)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .xp{color:var(--sun)}}
+/* água compacta */
+.wmini{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin:14px 0 0;box-shadow:0 4px 0 var(--line)}
+.wmini b{font-family:"Lilita One";font-weight:400;font-size:24px;line-height:1;color:var(--sea)}
+.wmini .wmb{display:flex;flex-direction:column;gap:6px;align-items:stretch}.wmini .wmb .iconbtn{width:auto;height:30px}
+.wmini .wrem{padding:2px 8px;font-size:12px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--sea);text-decoration:underline;cursor:pointer}
 /* HOME simples */
 .btn.sm{min-height:34px;padding:5px 11px;font-size:13px;border-radius:11px}
 .home2 .hhead{display:flex;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 0 4px}
@@ -71,8 +77,8 @@ label.f{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12
 .hdate2{color:var(--mute);font-weight:600;font-size:14px;margin-top:4px}.hdate2:first-letter{text-transform:uppercase}
 .cpill{text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;text-align:center;color:inherit;flex:none;box-shadow:0 4px 0 var(--line)}
 .cpill b{display:block;font-family:"Lilita One";font-size:28px;line-height:1;color:var(--org)}.cpill small{font-size:10.5px;font-weight:700;display:block;line-height:1.2}
-.water .wico{width:36px;height:36px;border-radius:12px;background:#dff3ff;color:#0f7fd6;display:grid;place-items:center;flex:none}
-:root[data-theme=dark] .water .wico{background:#0e3350;color:#6fd0ff}
+.water .wico,.wmini .wico{width:36px;height:36px;border-radius:12px;background:#dff3ff;color:#0f7fd6;display:grid;place-items:center;flex:none}
+:root[data-theme=dark] .water .wico,:root[data-theme=dark] .wmini .wico{background:#0e3350;color:#6fd0ff}
 .wbig{margin-top:10px;font-weight:700}.wbig b{font-family:"Lilita One";font-weight:400;font-size:clamp(44px,12vw,56px);line-height:1;color:var(--sea)}
 .wbar{height:16px;margin-top:8px}
 .wbtns{display:flex;gap:8px;margin-top:14px}.wbtns .btn{flex:1;justify-content:center;font-size:16px}
@@ -673,29 +679,27 @@ async function addWater(me,delta,el){const before=wMl(me),ml=Math.max(0,before+d
   if(delta>0&&before<g&&ml>=g){toast('Meta de água batida!','drop');
     const hm=todayMissions(me).find(x=>/hidrata|água|agua/i.test(x.m.title||'')&&!x.done);
     if(hm){const m=hm.m,id=compId(m,hm.who,periodOf(m));burst(el,+m.xp||0);await put('completions',id,{mid:m.id,who:hm.who,period:periodOf(m),date:today(),xp:+m.xp||0,title:m.title||'',by:me})}}}
-function waterCard(me){const ml=wMl(me),g=wGoal(me),pct=Math.min(100,Math.round(ml/g*100)),o=other(me),om=wMl(o),og=wGoal(o),nx=wNext();
-  return `<section class="panel water"><div class="row" style="flex-wrap:nowrap"><span class="wico">${ic('drop')}</span><h2 class="sp">Água</h2><button class="btn ghost sm" data-act="wgoal">Meta ${fmt(g/1000)} L</button></div>
-<div class="wbig"><b>${fmt(ml)}</b> ml <span class="mute">de ${fmt(g)} ml</span></div>
-<div class="bar blue wbar"><i style="width:${pct}%"></i></div>
-<div class="small mute" style="margin-top:6px">${ml>=g?'Meta de hoje batida. Boa!':`Faltam ${fmt(g-ml)} ml · ${pct}%`}</div>
-<div class="wbtns"><button class="btn blue" data-act="water" data-ml="250">+250 ml</button><button class="btn blue" data-act="water" data-ml="500">+500 ml</button><button class="iconbtn" data-act="water" data-ml="-250" aria-label="Desfazer 250 ml" ${ml?'':'disabled'}>${ic('x')}</button></div>
-<div class="wfoot"><span>${esc(nm(o))}: <b>${fmt(om)} ml</b>${om>=og?' ✓':''}</span><span class="sp"></span><button class="wrem ${wRemOn(me)?'on':''}" data-act="wrem">${ic('bell')}${wRemOn(me)?(nx?'Próximo às '+nx.slice(0,2)+'h':'Amanhã às 8h'):'Lembretes desligados'}</button></div></section>`}
-function vHome(){const me=meKey(),c=cfg(),t=today(),days=Math.max(0,diffDays(t,c.champDate)),prep=prepPct();
+function waterMini(me){const ml=wMl(me),g=wGoal(me),pct=Math.min(100,Math.round(ml/g*100)),nx=wNext(),o=other(me);
+  return `<section class="wmini"><span class="wico">${ic('drop')}</span><div class="sp" style="min-width:0"><div class="row" style="gap:6px;flex-wrap:nowrap"><b>${fmt(ml)}</b><button class="linkbtn small mute" style="white-space:nowrap;text-decoration:none;color:var(--mute)" data-act="wgoal" aria-label="Mudar meta de água">/ ${fmt(g)} ml</button><span class="sp"></span><button class="wrem ${wRemOn(me)?'on':''}" data-act="wrem" aria-label="Lembretes de água">${ic('bell')}${wRemOn(me)?(nx?nx.slice(0,2)+'h':'8h'):'off'}</button></div>
+<div class="bar blue thin" style="margin-top:6px"><i style="width:${pct}%"></i></div><div class="small mute" style="margin-top:4px">${ml>=g?'Meta batida!':`Faltam ${fmt(g-ml)} ml`} · ${esc(nm(o))}: ${fmt(wMl(o))} ml</div></div>
+<div class="wmb"><button class="btn blue sm" data-act="water" data-ml="250">+250</button><button class="iconbtn" data-act="water" data-ml="-250" aria-label="Desfazer 250 ml" ${ml?'':'disabled'}>${ic('x')}</button></div></section>`}
+function vHome(){const me=meKey(),c=cfg(),t=today(),days=Math.max(0,diffDays(t,c.champDate)),prep=prepPct(),ph=curPhase();
   const tm=todayMissions(me),done=tm.filter(x=>x.done).length,xpLeft=tm.filter(x=>!x.done).reduce((a,x)=>a+(+x.m.xp||0),0);
-  const rem=dueReminders(me),h=new Date().getHours(),greet=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
-  const ws=weekStart(t),wk=periodStats(me,ws,addDays(ws,6)),st=curStreak(activeDays(me));
-  return `<div class="wrap home2"><div class="hhead"><div class="sp"><h1>${greet}, ${esc(nm(me))}</h1><div class="hdate2">${esc(fmtLong(t).replace(/ de \d{4}$/,''))}</div></div><a class="cpill" href="#campeonato"><b>${fmt(days)}</b><small>dias para o<br>campeonato</small></a></div>
+  const rem=dueReminders(me);
+  return `<div class="wrap"><section class="hero">${scene()}
+<div class="htop"><div><div class="logo">Mack<span>Beach</span></div><div class="hdate">${esc(fmtLong(t))}</div></div>
+<a class="count" href="#campeonato" style="text-decoration:none"><b>${fmt(days)}</b><small>dias para o<br>campeonato</small></a></div>
+<div class="prep"><div class="row"><span>Preparação geral</span><span class="sp"></span><b>${prep}%</b></div><div class="bar" style="margin-top:6px"><i style="width:${prep}%"></i></div><div class="small" style="margin-top:4px;opacity:.9">${ph?'Fase atual: '+esc(ph.name):'Jornada até '+esc(fmtDY(c.champDate))}</div></div>
+<div class="court">${plCard(me==='p2'?'p2':'p1',me)}<div></div>${plCard(me==='p2'?'p1':'p2',me)}</div></section>
 ${rem.map(r=>`<div class="remind">${ic(r.water?'drop':'bell')}<div class="sp"><b>${esc(r.time)}</b> · ${esc(r.text)}</div><button class="iconbtn" data-act="dismiss" data-id="${r.id}" aria-label="Dispensar">${ic('x')}</button></div>`).join('')}
-${waterCard(me)}
-<div class="stats4">
-<a class="stat" href="#missoes" data-act="scrollmis"><span class="sl">${ic('check')}Missões</span><b>${done}<small>/${tm.length}</small></b><span class="small mute">${xpLeft?`valem ${xpLeft} XP`:'tudo feito hoje'}</span></a>
-<a class="stat" href="#campeonato"><span class="sl">${ic('trophy')}Preparação</span><b>${prep}<small>%</small></b><div class="bar thin"><i style="width:${prep}%"></i></div></a>
-<a class="stat" href="#treinos"><span class="sl">${ic('dumb')}Treinos</span><b>${wk.n}</b><span class="small mute">nesta semana</span></a>
-<div class="stat"><span class="sl">${ic('flame')}Sequência</span><b>${st}<small> dias</small></b><span class="small mute">seguidos ativos</span></div></div>
-<section class="hero hero2">${scene()}<div class="court">${plCard(me==='p2'?'p2':'p1',me)}<div></div>${plCard(me==='p2'?'p1':'p2',me)}</div></section>
-<section class="panel" id="misPanel"><div class="row" style="margin-bottom:12px;flex-wrap:nowrap"><div class="sp"><h2>Missões</h2><div class="small mute">${done}/${tm.length} de hoje concluídas${xpLeft?` · ainda valem <span class="xp">${xpLeft} XP</span>`:''}</div></div><button class="iconbtn" data-act="newmis" data-freq="${misTab==='hoje'?'daily':misTab==='semana'?'weekly':'special'}" aria-label="Nova missão">${ic('plus')}</button></div>
+${waterMini(me)}
+<div class="grid2"><section class="panel"><div class="row" style="margin-bottom:12px;flex-wrap:nowrap"><div class="sp"><h2>Missões</h2><div class="small mute">${done}/${tm.length} de hoje concluídas${xpLeft?` · ainda valem <span class="xp">${xpLeft} XP</span>`:''}</div></div><button class="iconbtn" data-act="newmis" data-freq="${misTab==='hoje'?'daily':misTab==='semana'?'weekly':'special'}" aria-label="Nova missão">${ic('plus')}</button></div>
 <div class="tabsx">${[['hoje','Hoje'],['semana','Semana'],['especiais','Especiais']].map(([k,n])=>`<button class="${misTab===k?'on':''}" data-act="mtab" data-k="${k}">${n}</button>`).join('')}</div>
-<div style="margin-top:4px">${missionList(me,misTab)}</div>${weekStrip(me)}</section></div>`}
+<div style="margin-top:4px">${missionList(me,misTab)}</div></section>
+<section class="panel"><div class="row"><h2 class="sp">Atalhos</h2></div><div class="tiles" style="margin-top:10px">
+<button class="tile" data-act="newtrain" style="text-align:left">${ic('dumb')}<b style="display:block;margin-top:6px">Registrar treino</b><small>Ganhe XP e alimente seus atributos</small></button>
+<button class="tile" data-act="neweval" style="text-align:left">${ic('target')}<b style="display:block;margin-top:6px">Nova avaliação</b><small>Meça a evolução real das habilidades</small></button></div>
+${weekStrip(me)}</section></div></div>`}
 function weekStrip(me){const ws=weekStart(today()),act=activeDays(me),pa=activeDays(other(me));
   return `<h3 style="margin-top:18px">Esta semana</h3><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center">${[0,1,2,3,4,5,6].map(i=>{const d=addDays(ws,i),dd=parse(d);const a=act.has(d),b=pa.has(d),fut=d>today();
   return `<div style="border-radius:12px;padding:6px 0;background:${a?'var(--org)':'var(--card2)'};color:${a?'#fff':'inherit'};border:2px solid ${d===today()?'var(--ink)':'var(--line)'};opacity:${fut?.5:1}"><div class="small" style="font-weight:700">${DOW[dd.getDay()]}</div><div style="font-family:'Lilita One';font-size:18px">${dd.getDate()}</div><div style="height:6px;width:6px;border-radius:50%;margin:2px auto 0;background:${b?'var(--p2)':'transparent'}"></div></div>`}).join('')}</div>
