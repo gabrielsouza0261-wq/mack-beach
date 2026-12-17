@@ -395,6 +395,341 @@
     "A cada 4 semanas: teste de máximo de flexões e de prancha.",
     "Doeu ombro ou joelho (dor, não cansaço)? Troque o exercício ou pule."
    ]
+  },
+  "plan_p1": {
+   "who": "p1",
+   "title": "Treino da academia",
+   "sub": "4 dias · perna volta após a consulta de 4/jan",
+   "place": "Academia",
+   "workouts": [
+    {
+     "k": "Seg",
+     "name": "Perna e impulsão",
+     "day": "Seg",
+     "blocks": [
+      {
+       "t": "Aquecimento · 5 min",
+       "items": [
+        {
+         "n": "Bike ou esteira",
+         "d": "5 min",
+         "how": "Ritmo leve, só para esquentar."
+        },
+        {
+         "n": "Série leve do 1º exercício",
+         "d": "1x12",
+         "how": "Carga bem leve, para preparar o movimento."
+        }
+       ]
+      },
+      {
+       "t": "Impulsão",
+       "items": [
+        {
+         "n": "Salto na caixa baixa",
+         "d": "4x4",
+         "how": "Saltar com os dois pés para cima da caixa caindo macio, joelhos dobrados. Descer caminhando. Descanso completo entre as séries: qualidade, não quantidade."
+        }
+       ]
+      },
+      {
+       "t": "Perna",
+       "items": [
+        {
+         "n": "Leg press",
+         "d": "3x8–10",
+         "how": ""
+        },
+        {
+         "n": "Búlgaro",
+         "d": "3x8 cada perna",
+         "how": "Pé de trás apoiado no banco, descer até a coxa da frente ficar paralela ao chão."
+        },
+        {
+         "n": "Mesa flexora",
+         "d": "3x10–12",
+         "how": ""
+        },
+        {
+         "n": "Elevação pélvica",
+         "d": "3x10",
+         "how": "Costas no banco, carga no quadril, subir o quadril apertando o glúteo."
+        },
+        {
+         "n": "Panturrilha em pé",
+         "d": "3x12–15",
+         "how": ""
+        }
+       ]
+      },
+      {
+       "t": "Core",
+       "items": [
+        {
+         "n": "Prancha lateral",
+         "d": "3x20 s cada lado",
+         "how": "De lado, apoiado no antebraço e na lateral do pé, quadril alto e corpo reto."
+        },
+        {
+         "n": "Bird dog",
+         "d": "3x6 cada lado",
+         "how": "De quatro apoios, esticar um braço à frente e a perna oposta para trás, segurar 2 s e voltar."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "Ter",
+     "name": "Peito e tríceps",
+     "day": "Ter",
+     "blocks": [
+      {
+       "t": "Aquecimento · 5 min",
+       "items": [
+        {
+         "n": "Bike ou esteira",
+         "d": "5 min",
+         "how": "Ritmo leve, só para esquentar."
+        },
+        {
+         "n": "Série leve do 1º exercício",
+         "d": "1x12",
+         "how": "Carga bem leve, para preparar o movimento."
+        }
+       ]
+      },
+      {
+       "t": "Exercícios",
+       "items": [
+        {
+         "n": "Supino reto na máquina",
+         "d": "4x8–10",
+         "how": ""
+        },
+        {
+         "n": "Supino inclinado na máquina",
+         "d": "3x8–12",
+         "how": ""
+        },
+        {
+         "n": "Crossover na polia",
+         "d": "3x12–15",
+         "how": ""
+        },
+        {
+         "n": "Tríceps na polia",
+         "d": "3x10–12",
+         "how": ""
+        },
+        {
+         "n": "Tríceps francês",
+         "d": "3x10–12",
+         "how": ""
+        },
+        {
+         "n": "Tríceps unilateral",
+         "d": "3x12",
+         "how": "Se o treino estiver longo demais, é o primeiro a sair."
+        }
+       ]
+      },
+      {
+       "t": "Estímulo de costas",
+       "items": [
+        {
+         "n": "Puxada",
+         "d": "3x10–12",
+         "how": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "Qui",
+     "name": "Costas e bíceps",
+     "day": "Qui",
+     "blocks": [
+      {
+       "t": "Aquecimento · 5 min",
+       "items": [
+        {
+         "n": "Bike ou esteira",
+         "d": "5 min",
+         "how": "Ritmo leve, só para esquentar."
+        },
+        {
+         "n": "Série leve do 1º exercício",
+         "d": "1x12",
+         "how": "Carga bem leve, para preparar o movimento."
+        }
+       ]
+      },
+      {
+       "t": "Exercícios",
+       "items": [
+        {
+         "n": "Puxada",
+         "d": "4x8–10",
+         "how": ""
+        },
+        {
+         "n": "Remada baixa",
+         "d": "4x8–10",
+         "how": ""
+        },
+        {
+         "n": "Remada na máquina para trapézio",
+         "d": "3x10–12",
+         "how": ""
+        },
+        {
+         "n": "Pullover na polia",
+         "d": "3x12",
+         "how": ""
+        },
+        {
+         "n": "Rosca na polia unilateral",
+         "d": "4x10–12",
+         "how": ""
+        },
+        {
+         "n": "Rosca Scott",
+         "d": "4x8–12",
+         "how": ""
+        }
+       ]
+      },
+      {
+       "t": "Estímulo de peito",
+       "items": [
+        {
+         "n": "Supino na máquina",
+         "d": "3x10",
+         "how": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "Sex",
+     "name": "Ombro e braços",
+     "day": "Sex",
+     "blocks": [
+      {
+       "t": "Aquecimento · 5 min",
+       "items": [
+        {
+         "n": "Bike ou esteira",
+         "d": "5 min",
+         "how": "Ritmo leve, só para esquentar."
+        },
+        {
+         "n": "Série leve do 1º exercício",
+         "d": "1x12",
+         "how": "Carga bem leve, para preparar o movimento."
+        }
+       ]
+      },
+      {
+       "t": "Exercícios",
+       "items": [
+        {
+         "n": "Rosca martelo",
+         "d": "3x10–12",
+         "how": ""
+        },
+        {
+         "n": "Tríceps na corda",
+         "d": "3x10–12",
+         "how": ""
+        },
+        {
+         "n": "Desenvolvimento sentado",
+         "d": "3x8–10",
+         "how": ""
+        },
+        {
+         "n": "Elevação lateral",
+         "d": "3x12–15",
+         "how": ""
+        },
+        {
+         "n": "Face pull",
+         "d": "3x12–15",
+         "how": "Polia na altura do rosto, puxar a corda em direção à testa abrindo os cotovelos."
+        },
+        {
+         "n": "Rotação externa na polia",
+         "d": "2x12–15",
+         "how": "Cotovelo colado ao corpo dobrado a 90°, girar o antebraço para fora. Protege o ombro do saque e do ataque."
+        }
+       ]
+      },
+      {
+       "t": "Core",
+       "items": [
+        {
+         "n": "Prancha lateral",
+         "d": "3x20 s cada lado",
+         "how": "De lado, apoiado no antebraço e na lateral do pé, quadril alto e corpo reto."
+        },
+        {
+         "n": "Bird dog",
+         "d": "3x6 cada lado",
+         "how": "De quatro apoios, esticar um braço à frente e a perna oposta para trás, segurar 2 s e voltar."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "Sáb",
+     "name": "Extra (opcional, 40 min)",
+     "day": "Sáb",
+     "blocks": [
+      {
+       "t": "Só nas férias",
+       "items": [
+        {
+         "n": "Supino na máquina",
+         "d": "3x10",
+         "how": ""
+        },
+        {
+         "n": "Puxada",
+         "d": "3x10",
+         "how": ""
+        },
+        {
+         "n": "Supino inclinado",
+         "d": "2x12",
+         "how": ""
+        },
+        {
+         "n": "Remada baixa",
+         "d": "2x12",
+         "how": ""
+        },
+        {
+         "n": "Elevação lateral",
+         "d": "2x15",
+         "how": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Descanso: 2 min nos exercícios grandes, 1 min nos pequenos.",
+    "Carga: termine a série sentindo que faria mais 1 ou 2. Fez o máximo de repetições em todas as séries: sobe a carga.",
+    "Perna e impulsão: fora até a consulta de 4/jan. Depois, 4 semanas com 2 séries e carga leve.",
+    "Com aulas (fev/mar em diante): peito e tríceps passa para quarta; terça vira descanso.",
+    "Treino longo demais: corte primeiro o tríceps unilateral."
+   ]
   }
  },
  "missions": {
