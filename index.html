@@ -1059,6 +1059,11 @@ document.addEventListener('submit',e=>{if(e.target.id!=='fOnb')return;e.preventD
 
 route=getRoute();initStore();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* atualização automática: compara com version.txt ao abrir e ao voltar para o app */
+const APP_V='10';
+async function checkUpdate(){if(location.protocol!=='https:')return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
+  if(v&&v!==APP_V&&sessionStorage.getItem('mb_upd')!==v){sessionStorage.setItem('mb_upd',v);try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()}}catch(e){}}
+setTimeout(checkUpdate,2500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 }
 </script>
 </body>
