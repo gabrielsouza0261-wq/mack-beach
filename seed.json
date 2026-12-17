@@ -105,6 +105,296 @@
      "start": "2027-09-26"
     }
    ]
+  },
+  "plan_p2": {
+   "who": "p2",
+   "title": "Treino em casa",
+   "sub": "Seg · Qua · Sex · 40 min",
+   "workouts": [
+    {
+     "k": "A",
+     "name": "Ombro e core",
+     "day": "Seg",
+     "blocks": [
+      {
+       "t": "Aquecimento · 5 min",
+       "items": [
+        {
+         "n": "Círculos de braço",
+         "d": "10 + 10",
+         "how": "Braços abertos fazendo círculos, 10 para frente e 10 para trás."
+        },
+        {
+         "n": "Rotação de tronco",
+         "d": "10x",
+         "how": "Em pé, girar o tronco de um lado para o outro."
+        },
+        {
+         "n": "Polichinelo",
+         "d": "2x10",
+         "how": ""
+        },
+        {
+         "n": "Flexão escapular",
+         "d": "10x",
+         "how": "Em prancha alta (braços esticados), sem dobrar o cotovelo: deixar o peito afundar um pouco aproximando as escápulas, depois empurrar o chão afastando as escápulas."
+        }
+       ]
+      },
+      {
+       "t": "Movimento de vôlei · 10 min",
+       "items": [
+        {
+         "n": "Deslocamento lateral",
+         "d": "3x1 min",
+         "how": "Base baixa, joelhos dobrados, passos laterais rápidos por uns 3 metros, ida e volta, sem cruzar os pés. 1 min de pausa entre as rodadas."
+        },
+        {
+         "n": "Passada de ataque sem bola",
+         "d": "3x1 min",
+         "how": "Os 3 passos da corrida de ataque, salto subindo os dois braços e o movimento do braço batendo no ar. Cair macio."
+        }
+       ]
+      },
+      {
+       "t": "Força · 20 min",
+       "items": [
+        {
+         "n": "Flexão de braço",
+         "d": "3x8–12",
+         "how": "Mãos no chão um pouco mais abertas que os ombros, corpo reto da cabeça ao pé. Descer o peito até perto do chão e subir. Se estiver difícil, joelhos no chão."
+        },
+        {
+         "n": "Flexão pike com pés no step",
+         "d": "3x6–10",
+         "how": "Pés em cima do step, mãos no chão. Andar com as mãos para perto do step até o quadril ficar alto, formando um V de cabeça para baixo. Dobrar os cotovelos levando o topo da cabeça em direção ao chão, entre as mãos, e empurrar de volta. Mais fácil: pés no chão."
+        },
+        {
+         "n": "Arremesso da bola por cima da cabeça",
+         "d": "3x10",
+         "how": "De frente para a parede, a uns 2 metros. Bola de 2 kg com as duas mãos atrás da cabeça, como num lateral de futebol, e arremessar forte na parede. Pegar de volta e repetir."
+        },
+        {
+         "n": "Y-T-W deitada",
+         "d": "2x8 cada letra",
+         "how": "De bruços, testa numa toalha, polegares para cima. Levantar os braços alguns centímetros apertando as escápulas, segurar 1 s e descer. Y: braços esticados à frente em diagonal. T: braços abertos para os lados. W: cotovelos dobrados colados ao corpo, mãos perto dos ombros."
+        },
+        {
+         "n": "Mergulho no banco",
+         "d": "3x8–12",
+         "how": "Sentada na beira do banco, mãos ao lado do quadril, pernas à frente. Sair do banco, dobrar os cotovelos para trás descendo o quadril e subir esticando os braços."
+        }
+       ]
+      },
+      {
+       "t": "Core · 5 min",
+       "items": [
+        {
+         "n": "Prancha",
+         "d": "3x30 s",
+         "how": "Apoiada nos antebraços e na ponta dos pés, corpo reto, sem deixar o quadril cair ou subir."
+        },
+        {
+         "n": "Dead bug com a bola",
+         "d": "3x8 cada lado",
+         "how": "Deitada de costas, bola segura com os braços esticados para o teto, joelhos dobrados a 90° no ar. Esticar uma perna até quase encostar no chão e voltar, depois a outra, sem tirar a lombar do chão."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "B",
+     "name": "Pernas e core",
+     "day": "Qua",
+     "blocks": [
+      {
+       "t": "Aquecimento · 5 min",
+       "items": [
+        {
+         "n": "Círculos de braço",
+         "d": "10 + 10",
+         "how": "Braços abertos fazendo círculos, 10 para frente e 10 para trás."
+        },
+        {
+         "n": "Rotação de tronco",
+         "d": "10x",
+         "how": "Em pé, girar o tronco de um lado para o outro."
+        },
+        {
+         "n": "Polichinelo",
+         "d": "2x10",
+         "how": ""
+        },
+        {
+         "n": "Flexão escapular",
+         "d": "10x",
+         "how": "Em prancha alta (braços esticados), sem dobrar o cotovelo: deixar o peito afundar um pouco aproximando as escápulas, depois empurrar o chão afastando as escápulas."
+        }
+       ]
+      },
+      {
+       "t": "Movimento de vôlei · 10 min",
+       "items": [
+        {
+         "n": "Deslocamento de defesa",
+         "d": "3x1 min",
+         "how": "Base baixa, sair rápido para um lado, tocar o chão com a mão, voltar ao centro e ir para o outro lado."
+        },
+        {
+         "n": "Salto de bloqueio",
+         "d": "3x1 min",
+         "how": "De frente para uma parede, mãos na altura dos ombros. Saltar com os dois pés subindo os braços esticados, cair macio, dar um passo lateral e repetir."
+        }
+       ]
+      },
+      {
+       "t": "Força · 20 min",
+       "items": [
+        {
+         "n": "Agachamento com a bola",
+         "d": "3x12–15",
+         "how": "Bola de 2 kg junto ao peito, pés na largura dos ombros. Sentar para trás como numa cadeira até as coxas ficarem paralelas ao chão e subir. Joelhos na direção dos pés."
+        },
+        {
+         "n": "Subida no step",
+         "d": "3x10 cada perna",
+         "how": "Pé inteiro em cima do step, subir empurrando com essa perna, sem impulso da de baixo, e descer controlando."
+        },
+        {
+         "n": "Búlgaro",
+         "d": "3x8 cada perna",
+         "how": "De costas para o banco, peito do pé de trás apoiado nele, pé da frente uns dois passos à frente. Descer dobrando o joelho da frente até a coxa ficar paralela ao chão e subir."
+        },
+        {
+         "n": "Salto no step baixo",
+         "d": "4x4",
+         "how": "Saltar com os dois pés para cima do step caindo macio, joelhos dobrados. Descer caminhando, não saltando. Qualidade, não quantidade."
+        },
+        {
+         "n": "Panturrilha no degrau",
+         "d": "3x15",
+         "how": "Ponta dos pés na borda do step, calcanhares para fora. Subir o máximo na ponta dos pés e descer o calcanhar abaixo do degrau. Pode apoiar na parede."
+        }
+       ]
+      },
+      {
+       "t": "Core · 5 min",
+       "items": [
+        {
+         "n": "Prancha lateral",
+         "d": "3x20 s cada lado",
+         "how": "De lado, apoiada num antebraço e na lateral do pé, quadril alto e corpo reto."
+        },
+        {
+         "n": "Bird dog",
+         "d": "3x6 cada lado",
+         "how": "De quatro apoios, esticar o braço direito à frente e a perna esquerda para trás ao mesmo tempo, segurar 2 s e voltar. Trocar de lado."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "C",
+     "name": "Ombro, potência e core",
+     "day": "Sex",
+     "blocks": [
+      {
+       "t": "Aquecimento · 5 min",
+       "items": [
+        {
+         "n": "Círculos de braço",
+         "d": "10 + 10",
+         "how": "Braços abertos fazendo círculos, 10 para frente e 10 para trás."
+        },
+        {
+         "n": "Rotação de tronco",
+         "d": "10x",
+         "how": "Em pé, girar o tronco de um lado para o outro."
+        },
+        {
+         "n": "Polichinelo",
+         "d": "2x10",
+         "how": ""
+        },
+        {
+         "n": "Flexão escapular",
+         "d": "10x",
+         "how": "Em prancha alta (braços esticados), sem dobrar o cotovelo: deixar o peito afundar um pouco aproximando as escápulas, depois empurrar o chão afastando as escápulas."
+        }
+       ]
+      },
+      {
+       "t": "Movimento de vôlei · 10 min",
+       "items": [
+        {
+         "n": "Deslocamento lateral",
+         "d": "3x1 min",
+         "how": "Base baixa, joelhos dobrados, passos laterais rápidos por uns 3 metros, ida e volta, sem cruzar os pés. 1 min de pausa entre as rodadas."
+        },
+        {
+         "n": "Passada de ataque sem bola",
+         "d": "3x1 min",
+         "how": "Os 3 passos da corrida de ataque, salto subindo os dois braços e o movimento do braço batendo no ar. Cair macio."
+        }
+       ]
+      },
+      {
+       "t": "Força · 20 min",
+       "items": [
+        {
+         "n": "Arremesso lateral na parede",
+         "d": "3x8 cada lado",
+         "how": "De lado para a parede, a 1 metro, bola na altura do quadril. Girar o tronco para longe e arremessar na parede girando forte, como no ataque. A força vem do quadril e do tronco."
+        },
+        {
+         "n": "Passe de peito na parede",
+         "d": "3x10",
+         "how": "De frente para a parede, a 1,5 metro, bola junto ao peito. Empurrar forte esticando os braços, como no passe de basquete, e pegar de volta."
+        },
+        {
+         "n": "Flexão com mãos no step",
+         "d": "3x10",
+         "how": "Igual à flexão normal, mas com as mãos em cima do step. Mais fácil, para fazer bem-feito."
+        },
+        {
+         "n": "Prancha com toque no ombro",
+         "d": "3x10 cada lado",
+         "how": "Em prancha alta, tirar uma mão do chão e tocar o ombro oposto sem o quadril balançar. Alternar."
+        },
+        {
+         "n": "Russian twist com a bola",
+         "d": "3x12 cada lado",
+         "how": "Sentada, joelhos dobrados, tronco um pouco inclinado para trás. Girar o tronco levando a bola de um lado do quadril para o outro."
+        },
+        {
+         "n": "Superman",
+         "d": "2x10",
+         "how": "De bruços, braços esticados à frente. Levantar braços e pernas ao mesmo tempo, segurar 2 s e descer."
+        }
+       ]
+      },
+      {
+       "t": "Core · 5 min",
+       "items": [
+        {
+         "n": "Canivete",
+         "d": "3x10",
+         "how": "Deitada de costas, braços esticados atrás da cabeça. Subir tronco e pernas ao mesmo tempo tentando tocar as mãos nos pés, e descer controlando. Mais fácil: uma perna de cada vez."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Descanso de 60 a 90 s entre as séries.",
+    "Semanas 1 e 2: aprender os movimentos sem pressa.",
+    "Fez o máximo de repetições em todas as séries? Passe para a versão mais difícil.",
+    "A cada 4 semanas: teste de máximo de flexões e de prancha.",
+    "Doeu ombro ou joelho (dor, não cansaço)? Troque o exercício ou pule."
+   ]
   }
  },
  "missions": {

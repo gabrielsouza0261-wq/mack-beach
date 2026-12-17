@@ -64,6 +64,19 @@ label.f{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12
 .xp{color:#d86a00;font-weight:700;white-space:nowrap}
 :root[data-theme=dark] .xp{color:var(--sun)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .xp{color:var(--sun)}}
+/* plano de treino */
+.plan h3{font-size:20px}
+.pblock{margin-top:14px}.ptitle{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.pex{border-bottom:1px dashed var(--line)}.pex:last-of-type{border-bottom:0}
+.pex summary{display:flex;align-items:center;gap:10px;padding:11px 2px;cursor:pointer;list-style:none;font-weight:600}
+.pex summary::-webkit-details-marker{display:none}
+.pex summary::after{content:'';width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 2px 0 0;transition:transform .2s;flex:none}
+.pex[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.pex summary b{color:var(--sea);white-space:nowrap;font-size:14px}
+.pex p{margin:0 0 12px;color:var(--mute);font-size:14px;line-height:1.5}
+.iconbtn.sm2{width:32px;height:32px;border-radius:9px}.iconbtn.on{background:var(--sun);border-color:var(--sun);color:#1b2a3a}
+.ptips{margin-top:14px;background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.ptips summary{cursor:pointer;font-weight:700}.ptips ul{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--mute)}
 /* água compacta */
 .wmini{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin:14px 0 0;box-shadow:0 4px 0 var(--line)}
 .wmini b{font-family:"Lilita One";font-weight:400;font-size:24px;line-height:1;color:var(--sea)}
@@ -704,10 +717,31 @@ function weekStrip(me){const ws=weekStart(today()),act=activeDays(me),pa=activeD
 <div class="small mute" style="margin-top:6px">Laranja: você treinou ou cumpriu missão. Ponto azul: ${esc(nm(other(me)))} também.</div>`}
 
 /* ---------- trainings ---------- */
+/* ---------- plano de treino em casa ---------- */
+let planW=null,planEdit=false;
+const planOf=k=>S.app['plan_'+k];
+function planCard(me){const k=planOf(me)?me:planOf(other(me))?other(me):null;if(!k)return'';const pl=planOf(k),mine=k===me;
+  const w=pl.workouts.find(x=>x.k===planW)||pl.workouts.find(x=>x.day===DOW[new Date().getDay()])||pl.workouts[0];
+  return `<section class="panel plan"><div class="row" style="flex-wrap:nowrap"><div class="sp"><h2>${mine?esc(pl.title):`Treino em casa de ${esc(nm(k))}`}</h2><div class="small mute">${esc(pl.sub||'')}</div></div><button class="iconbtn ${planEdit?'on':''}" data-act="planedit" aria-label="${planEdit?'Terminar edição':'Editar plano'}">${ic(planEdit?'check':'edit')}</button></div>
+<div class="tabsx" style="margin-top:12px">${pl.workouts.map(x=>`<button class="${x.k===w.k?'on':''}" data-act="planw" data-k="${x.k}">${esc(x.k)} · ${esc(x.day)}</button>`).join('')}</div>
+<h3 style="margin:14px 0 0">Treino ${esc(w.k)}: ${esc(w.name)}</h3>
+${w.blocks.map((bl,bi)=>`<div class="pblock"><div class="ptitle">${esc(bl.t)}</div>${bl.items.map((x,ii)=>`<details class="pex"><summary><span class="sp">${esc(x.n)}</span><b>${esc(x.d)}</b>${planEdit?`<button class="iconbtn sm2" data-act="planex" data-k="${k}" data-w="${esc(w.k)}" data-b="${bi}" data-i="${ii}" aria-label="Editar ${esc(x.n)}">${ic('edit')}</button>`:''}</summary>${x.how?`<p>${esc(x.how)}</p>`:''}</details>`).join('')}
+${planEdit?`<button class="btn ghost sm" style="margin-top:8px" data-act="planex" data-k="${k}" data-w="${esc(w.k)}" data-b="${bi}" data-i="-1">${ic('plus')}Exercício</button>`:''}</div>`).join('')}
+<details class="ptips"><summary>Dicas</summary><ul>${(pl.tips||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>
+${mine?`<button class="btn pri" style="width:100%;justify-content:center;margin-top:14px" data-act="planlog" data-k="${k}" data-w="${esc(w.k)}">${ic('check')}Registrar treino ${esc(w.k)}</button>`:''}</section>`}
+function planExForm(k,wk,bi,ii){const pl=JSON.parse(JSON.stringify(planOf(k))),w=pl.workouts.find(x=>x.k===wk),bl=w.blocks[bi],isNew=ii<0,x=isNew?{n:'',d:'',how:''}:bl.items[ii];
+  modal(isNew?'Novo exercício':'Editar exercício',`<form id="fPx"><label class="f" for="pxN">Exercício</label><input id="pxN" value="${esc(x.n)}" maxlength="60" required>
+<label class="f" for="pxD">Séries e repetições</label><input id="pxD" value="${esc(x.d)}" maxlength="30" placeholder="Ex.: 3x10, 3x30 s">
+<label class="f" for="pxH">Como fazer</label><textarea id="pxH" maxlength="600">${esc(x.how)}</textarea>
+<div class="row" style="margin-top:16px">${isNew?'':`<button type="button" class="btn danger" id="pxDel">${ic('trash')}Excluir</button>`}<span class="sp"></span><button class="btn pri">${ic('check')}Salvar</button></div></form>`,sh=>{
+    const save=()=>{put('app','plan_'+k,pl);modalClose()};
+    sh.querySelector('#fPx').onsubmit=e=>{e.preventDefault();const nx={n:sh.querySelector('#pxN').value.trim(),d:sh.querySelector('#pxD').value.trim(),how:sh.querySelector('#pxH').value.trim()};if(!nx.n)return;if(isNew)bl.items.push(nx);else bl.items[ii]=nx;save();toast('Treino atualizado','check')};
+    const dl=sh.querySelector('#pxDel');if(dl)dl.onclick=()=>{bl.items.splice(ii,1);save();toast('Exercício removido','trash')}})}
 function vTrain(){const me=meKey();let list=arr('trainings').sort((a,b)=>b.date.localeCompare(a.date)||(b.created||0)-(a.created||0));
   if(fCat!=='all')list=list.filter(t=>t.cat===fCat);if(fWho==='both')list=list.filter(t=>(t.parts||[]).length===2);else if(fWho!=='all')list=list.filter(t=>(t.parts||[]).includes(fWho));
   const mo=ym(today()),ms=periodStats(me,mo+'-01',mo+'-31');const groups={};list.forEach(t=>{(groups[ym(t.date)]=groups[ym(t.date)]||[]).push(t)});
   return `<div class="wrap"><div class="pagehead"><h1 class="sp">Treinos</h1><button class="btn pri" data-act="newtrain">${ic('plus')}Registrar treino</button></div>
+${planCard(me)}
 <div class="tiles" style="margin-top:12px"><div class="tile"><span class="big">${ms.n}</span><small>seus treinos em ${MESL[new Date().getMonth()]}</small></div><div class="tile"><span class="big">${fmt(ms.h)}h</span><small>horas no mês</small></div><div class="tile"><span class="big">${trainingsOf('both').length}</span><small>treinos juntos no total</small></div></div>
 <section class="panel"><div class="chips"><button class="chip ${fCat==='all'?'on':''}" data-act="fcat" data-k="all">Todos</button>${Object.entries(CATS).map(([k,c])=>`<button class="chip ${fCat===k?'on':''}" data-act="fcat" data-k="${k}"><i style="width:10px;height:10px;border-radius:50%;background:${c.c}"></i>${c.n}</button>`).join('')}</div>
 <div class="chips" style="margin-top:10px">${[['all','Todos'],['p1',nm('p1')],['p2',nm('p2')],['both','Juntos']].map(([k,n])=>`<button class="chip ${fWho===k?'on':''}" data-act="fwho" data-k="${k}">${esc(n)}</button>`).join('')}</div>
@@ -968,6 +1002,11 @@ ${ai.map(t=>`<div class="attr"><b>${t.n}</b><div class="bar thin"><i style="widt
   case'scrollmis':e.preventDefault();document.getElementById('misPanel')?.scrollIntoView({behavior:'smooth'});break;
   case'dismiss':{const k='mb_dis_'+today(),l=JSON.parse(ls(k)||'[]');l.push(b.dataset.id);ls(k,JSON.stringify(l));render();break}
   case'newtrain':trainForm();break;
+  case'planw':planW=b.dataset.k;render();break;
+  case'planedit':planEdit=!planEdit;render();break;
+  case'planex':e.preventDefault();planExForm(b.dataset.k,b.dataset.w,+b.dataset.b,+b.dataset.i);break;
+  case'planlog':{const w=planOf(b.dataset.k).workouts.find(x=>x.k===b.dataset.w);const exs=w.blocks.filter(bl=>!/aquecimento/i.test(bl.t)).flatMap(bl=>bl.items).map(x=>{const m=/^(\d+)\s*x\s*(\d+)/.exec(x.d||'');return{n:x.n.slice(0,60),s:m?m[1]:'',r:m?m[2]:'',t:'',o:x.d||''}});
+    trainForm({date:today(),cat:'forca',dur:40,place:'Casa',parts:[me],ex:exs,notes:`Treino ${w.k}: ${w.name}`,rpe:6});break}
   case'edittrain':trainForm({id:b.dataset.id,...S.trainings[b.dataset.id]});break;
   case'deltrain':if(b.dataset.sure){del('trainings',b.dataset.id);modalClose();toast('Treino excluído','trash')}else{b.dataset.sure=1;b.lastChild.textContent='Confirmar exclusão'}break;
   case'neweval':evalForm(null,route==='evolucao'&&evoWho!=='dupla'?evoWho:me);break;
