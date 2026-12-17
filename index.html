@@ -64,6 +64,10 @@ label.f{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12
 .xp{color:#d86a00;font-weight:700;white-space:nowrap}
 :root[data-theme=dark] .xp{color:var(--sun)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .xp{color:var(--sun)}}
+/* filtros */
+.filt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filt label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.filt select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:16px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--card2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236d6250' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:2px solid var(--line);border-radius:12px;padding:10px 34px 10px 12px;min-height:44px}
 /* plano de treino */
 .plan h3{font-size:20px}
 .pblock{margin-top:14px}.ptitle{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
@@ -743,9 +747,8 @@ function vTrain(){const me=meKey();let list=arr('trainings').sort((a,b)=>b.date.
   return `<div class="wrap"><div class="pagehead"><h1 class="sp">Treinos</h1><button class="btn pri" data-act="newtrain">${ic('plus')}Registrar treino</button></div>
 ${planCard(me)}
 <div class="tiles" style="margin-top:12px"><div class="tile"><span class="big">${ms.n}</span><small>seus treinos em ${MESL[new Date().getMonth()]}</small></div><div class="tile"><span class="big">${fmt(ms.h)}h</span><small>horas no mês</small></div><div class="tile"><span class="big">${trainingsOf('both').length}</span><small>treinos juntos no total</small></div></div>
-<section class="panel"><div class="chips"><button class="chip ${fCat==='all'?'on':''}" data-act="fcat" data-k="all">Todos</button>${Object.entries(CATS).map(([k,c])=>`<button class="chip ${fCat===k?'on':''}" data-act="fcat" data-k="${k}"><i style="width:10px;height:10px;border-radius:50%;background:${c.c}"></i>${c.n}</button>`).join('')}</div>
-<div class="chips" style="margin-top:10px">${[['all','Todos'],['p1',nm('p1')],['p2',nm('p2')],['both','Juntos']].map(([k,n])=>`<button class="chip ${fWho===k?'on':''}" data-act="fwho" data-k="${k}">${esc(n)}</button>`).join('')}</div>
-${list.length?Object.entries(groups).map(([k,ts])=>`<div class="mhead"><span>${MESL[+k.slice(5)-1]} ${k.slice(0,4)}</span><small class="mute small">${ts.length} treinos · ${fmt(r1(ts.reduce((a,t)=>a+(+t.dur||0),0)/60))}h</small></div>${ts.map(trCard).join('')}`).join('')
+<section class="panel"><div class="filt"><label><span>Tipo</span><select data-chg="fcat" aria-label="Filtrar por tipo"><option value="all">Todos</option>${Object.entries(CATS).map(([k,c])=>`<option value="${k}" ${fCat===k?'selected':''}>${c.n}</option>`).join('')}</select></label><label><span>Quem</span><select data-chg="fwho" aria-label="Filtrar por pessoa">${[['all','Todos'],['p1',nm('p1')],['p2',nm('p2')],['both','Juntos']].map(([k,n])=>`<option value="${k}" ${fWho===k?'selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+${list.length?Object.entries(groups).map(([k,ts])=>`<div class="mhead"><span>${MESL[+k.slice(5)-1]} ${k.slice(0,4)}</span><small class="mute small">${ts.length} ${ts.length===1?"treino":"treinos"} · ${fmt(r1(ts.reduce((a,t)=>a+(+t.dur||0),0)/60))}h</small></div>${ts.map(trCard).join('')}`).join('')
 :`<div class="empty">${ic('dumb')}<div>${arr('trainings').length?'Nenhum treino com esses filtros.':'Nenhum treino ainda. Registre o primeiro e ganhe XP.'}</div></div>`}</section></div>`}
 function trCard(t){const c=CATS[t.cat]||CATS.volei;return `<button class="tr" data-act="edittrain" data-id="${t.id}"><span class="cdot" style="background:${c.c}">${ic(c.i)}</span>
 <div><b>${esc(c.n)}${t.place?` · ${esc(t.place)}`:''}</b><div class="meta"><span>${ic('cal')}${fmtD(t.date)}</span><span>${ic('clock')}${t.dur} min</span><span>Esforço ${t.rpe||'-'}/10</span>${(t.ex||[]).length?`<span>${t.ex.length} exercícios</span>`:''}</div></div>
@@ -1035,7 +1038,7 @@ ${ai.map(t=>`<div class="attr"><b>${t.n}</b><div class="bar thin"><i style="widt
   case'mkphases':{const c=cfg();put('app','phases',{list:phasesDefault(c.startDate||today(),c.champDate)});break}
   case'unclaim':if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmar';return}ls('mb_me',null);draft=null;knownAch=null;evoWho=null;schedule();break;
   }});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.act==='goal'){const ph=JSON.parse(JSON.stringify(S.app.phases.list));const g=ph[+t.dataset.i].goals.find(x=>x.id===t.dataset.g);if(g){g.done=t.checked;put('app','phases',{list:ph});if(t.checked){burst(t,0);toast('Meta cumprida!','target')}}}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.chg==='fcat'){fCat=t.value;render();return}if(t.dataset.chg==='fwho'){fWho=t.value;render();return}if(t.dataset.act==='goal'){const ph=JSON.parse(JSON.stringify(S.app.phases.list));const g=ph[+t.dataset.i].goals.find(x=>x.id===t.dataset.g);if(g){g.done=t.checked;put('app','phases',{list:ph});if(t.checked){burst(t,0);toast('Meta cumprida!','target')}}}});
 document.addEventListener('click',e=>{const b=e.target.closest('#oMe button');if(b){document.querySelectorAll('#oMe button').forEach(x=>x.classList.toggle('on',x===b))}});
 document.addEventListener('submit',e=>{if(e.target.id!=='fOnb')return;e.preventDefault();const f=e.target,me=f.querySelector('#oMe .on').dataset.v,v=s=>f.querySelector(s).value.trim();
   const start=v('#os'),champ=v('#od');if(champ<=start){toast('A data do campeonato precisa ser depois do início','cal');return}
